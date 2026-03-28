@@ -1,0 +1,19 @@
+# Dependency folders
+node_modules/
+client/node_modules/
+
+# Environment variables (Crucial for security)
+.env
+
+# Build outputs
+dist/
+client/dist/
+build/
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Prisma generated files
+/src/generated/prisma

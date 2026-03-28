@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User Model with Role-Based Access
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(USER)
+  tasks     Task[]   // A user can have many tasks (One-to-Many relationship)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Secondary Entity: Tasks
+model Task {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  status      String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+  userId      String
+  user        User     @relation(fields: [userId], references: [id]) // Connects to User
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Enum for strict role checking
+enum Role {
+  USER
+  ADMIN
+}
